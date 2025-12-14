@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PayrollWise | CEO Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="login-wrapper">
+  <div class="login-card">
+
+    <h1 class="logo">PayrollWise</h1>
+    <p class="subtitle">CEO Registration</p>
+
+    <div class="field">
+      <label>Company Name</label>
+      <input type="text" placeholder="Enter company name">
+    </div>
+
+    <div class="field">
+      <label>CEO Full Name</label>
+      <input type="text" placeholder="Enter your full name">
+    </div>
+
+    <div class="field otp-field">
+      <label>Phone Number</label>
+      <div class="otp-row">
+        <input type="text" placeholder="Enter your number">
+        <button type="button" onclick="sendPhoneOTP()">Send OTP</button>
+      </div>
+    </div>
+
+    <div class="field hidden" id="phoneOtpBox">
+      <label>Phone OTP</label>
+      <input type="text" id="phoneOtp" placeholder="Enter phone OTP">
+    </div>
+
+    <div class="field otp-field">
+      <label>Company Email</label>
+      <div class="otp-row">
+        <input type="email" placeholder="company@example.com">
+        <button type="button" onclick="sendEmailOTP()">Send OTP</button>
+      </div>
+    </div>
+
+    <div class="field hidden" id="emailOtpBox">
+      <label>Email OTP</label>
+      <input type="text" id="emailOtp" placeholder="Enter email OTP">
+    </div>
+
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Enter password">
+    </div>
+
+    <div class="field">
+      <label>Confirm Password</label>
+      <input type="password" id="confirmPassword" placeholder="Confirm password">
+    </div>
+
+    <button class="login-btn" onclick="registerCEO()">Register</button>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

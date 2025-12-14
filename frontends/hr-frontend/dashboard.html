@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PayrollWise - HR Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header/Navbar -->
+    <header class="navbar">
+      <div class="navbar-left">
+        <h1 class="logo">PayrollWise</h1>
+        <span id="companyName" class="company-name">ABC Pvt Ltd</span>
+      </div>
+      <div class="navbar-right">
+        <div class="user-profile">
+          <img src="https://via.placeholder.com/40" alt="User" class="user-avatar">
+          <div class="user-info">
+            <p id="userName" class="user-name">HR Manager</p>
+            <p class="user-role">HR</p>
+          </div>
+        </div>
+        <button class="btn btn-logout" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <div class="main-wrapper">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar">
+        <nav class="nav-menu">
+          <ul>
+            <li><a class="nav-link active" href="#" onclick="showSection('dashboard')">📊 Dashboard</a></li>
+            <li><a class="nav-link" href="#" onclick="showSection('employee')">👥 Employee</a></li>
+            <li><a class="nav-link" href="#" onclick="showSection('attendance')">⏱️ Attendance</a></li>
+            <li><a class="nav-link" href="#" onclick="showSection('leave')">📅 Leave Management</a></li>
+            <li><a class="nav-link" href="#" onclick="showSection('payroll')">💰 Payroll</a></li>
+            <li><a class="nav-link" href="#" onclick="showSection('mysalary')">💵 My Salary</a></li>
+            <li><a class="nav-link" href="#" onclick="showSection('reports')">📈 Reports</a></li>
+            <li><a class="nav-link" href="#" onclick="showSection('documents')">📄 Documents</a></li>
+            <li><a class="nav-link" href="#" onclick="showSection('settings')">⚙️ Settings</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <div class="section-header">
+          <h2 id="sectionTitle">Dashboard</h2>
+        </div>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+          <div class="dashboard-grid">
+            <div class="metric-card">
+              <h3>Total Employees</h3>
+              <p class="metric-value" id="totalEmp">45</p>
+              <small>Active employees</small>
+            </div>
+            <div class="metric-card">
+              <h3>Present Today</h3>
+              <p class="metric-value" id="presentToday">42</p>
+              <small>Attendance rate</small>
+            </div>
+            <div class="metric-card">
+              <h3>Pending Leave</h3>
+              <p class="metric-value" id="pendingLeave">5</p>
+              <small>Requests to approve</small>
+            </div>
+            <div class="metric-card">
+              <h3>This Month</h3>
+              <p class="metric-value" id="monthPayroll">$180,000</p>
+              <small>Payroll amount</small>
+            </div>
+          </div>
+
+          <div class="recent-activity">
+            <h3>Recent Activity</h3>
+            <div id="recentActivity">
+              <p><strong>Dec 14</strong> - 42 employees marked present</p>
+              <p><strong>Dec 14</strong> - 3 leave requests received</p>
+              <p><strong>Dec 13</strong> - Monthly payroll confirmed</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Employee Section -->
+        <section id="employee" class="section">
+          <div class="section-controls">
+            <button class="btn btn-primary" onclick="openAddEmployeeModal()">+ Add Employee</button>
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Employee ID</th>
+                <th>Password</th>
+                <th>Role</th>
+                <th>Department</th>
+                <th>Email</th>
+              </tr>
+            </thead>
+            <tbody id="employeeTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Attendance Section -->
+        <section id="attendance" class="section">
+          <div class="section-controls">
+            <button class="btn btn-primary" onclick="markMyAttendance()">✓ Mark Attendance</button>
+          </div>
+          <h3>Attendance Tracking</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Status</th>
+                <th>Check-in</th>
+                <th>Check-out</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Leave Management Section -->
+        <section id="leave" class="section">
+          <h3>Leave Requests</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Employee Name</th>
+                <th>Leave Type</th>
+                <th>From Date</th>
+                <th>To Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="leaveTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Payroll Section -->
+        <section id="payroll" class="section">
+          <div class="section-controls">
+            <button class="btn btn-primary" onclick="payAllEmployeeSalaries()">💰 Pay All Employee Salaries</button>
+            <button class="btn btn-primary" onclick="viewPayrollDetails()">View Details</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Employee Name</th>
+                <th>Base Salary</th>
+                <th>Allowances</th>
+                <th>Bonus</th>
+                <th>Deductions</th>
+                <th>Taxes (12%)</th>
+                <th>Net Salary</th>
+              </tr>
+            </thead>
+            <tbody id="payrollTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </section>
+
+        <!-- My Salary Section -->
+        <section id="mysalary" class="section">
+          <div class="section-controls">
+            <button class="btn btn-primary" onclick="downloadMyPayslip()">📥 Download Payslip</button>
+            <button class="btn btn-secondary" onclick="viewMyPayrollHistory()">View History</button>
+          </div>
+          
+          <div class="payroll-details">
+            <h3>Current Month Salary Details</h3>
+            <div class="payroll-summary">
+              <div class="payroll-item">
+                <span>Base Salary:</span>
+                <span>$4,500</span>
+              </div>
+              <div class="payroll-item">
+                <span>Allowances:</span>
+                <span>$800</span>
+              </div>
+              <div class="payroll-item">
+                <span>Bonus:</span>
+                <span>$300</span>
+              </div>
+              <div class="payroll-item">
+                <span>Deductions:</span>
+                <span>-$400</span>
+              </div>
+              <div class="payroll-item" style="border-top: 2px solid #27ae60;">
+                <span>Gross Salary:</span>
+                <span>$5,200</span>
+              </div>
+              <div class="payroll-item">
+                <span>Taxes (12%):</span>
+                <span>-$624</span>
+              </div>
+              <div class="payroll-item payroll-total">
+                <span>Net Salary:</span>
+                <span>$4,576</span>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="margin-top: 30px;">Salary History</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>Gross Salary</th>
+                <th>Taxes</th>
+                <th>Net Salary</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="mySalaryHistoryBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports" class="section">
+          <div class="report-grid">
+            <div class="report-card">
+              <h3>Attendance Report</h3>
+              <button class="btn btn-secondary" onclick="generateReport('Attendance')">Generate</button>
+            </div>
+            <div class="report-card">
+              <h3>Leave Summary</h3>
+              <button class="btn btn-secondary" onclick="generateReport('Leave')">Generate</button>
+            </div>
+            <div class="report-card">
+              <h3>Payroll Report</h3>
+              <button class="btn btn-secondary" onclick="generateReport('Payroll')">Generate</button>
+            </div>
+            <div class="report-card">
+              <h3>Performance Report</h3>
+              <button class="btn btn-secondary" onclick="generateReport('Performance')">Generate</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Documents Section -->
+        <section id="documents" class="section">
+          <p>Document management system - Coming soon</p>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings" class="section">
+          <div class="settings-form">
+            <h3>HR Settings</h3>
+            <label>Company Name:</label>
+            <input type="text" id="companyNameInput" placeholder="Company Name">
+            <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Employee Modal -->
+  <div id="addEmployeeModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Add New Employee</h2>
+        <span class="close" onclick="closeAddEmployeeModal()">&times;</span>
+      </div>
+      <form id="addEmployeeForm" onsubmit="submitAddEmployee(event)" class="modal-form">
+        <div class="form-group">
+          <label for="empName">Full Name *</label>
+          <input type="text" id="empName" required placeholder="Enter full name">
+        </div>
+        <div class="form-group">
+          <label for="empEmail">Email *</label>
+          <input type="email" id="empEmail" required placeholder="Enter email">
+        </div>
+        <div class="form-group">
+          <label for="empPhone">Phone *</label>
+          <input type="tel" id="empPhone" required placeholder="Enter phone number">
+        </div>
+        <div class="form-group">
+          <label for="empDept">Department *</label>
+          <select id="empDept" required>
+            <option value="">Select Department</option>
+            <option value="Sales">Sales</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Development">Development</option>
+            <option value="Finance">Finance</option>
+            <option value="Operations">Operations</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="empRole">Role *</label>
+          <select id="empRole" required>
+            <option value="">Select Role</option>
+            <option value="Employee">Employee</option>
+            <option value="Manager">Manager</option>
+            <option value="Senior">Senior</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="empPassword">Password *</label>
+          <input type="password" id="empPassword" required placeholder="Create password">
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Create Account</button>
+          <button type="button" class="btn btn-secondary" onclick="closeAddEmployeeModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PayrollWise | Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="login-wrapper">
+    <div class="login-card">
+
+      <h1 class="logo">PayrollWise</h1>
+      <p class="subtitle">Sign in to your account</p>
+
+      <div class="field">
+        <label for="role">Role</label>
+        <select id="role">
+          <option value="">Select role</option>
+          <option value="ceo">CEO</option>
+          <option value="hr">HR</option>
+          <option value="employee">Employee</option>
+          <option value="intern">Intern</option>
+        </select>
+      </div>
+
+
+      <div class="field">
+        <label for="ceoName">CEO Name</label>
+        <input type="text" id="ceoName" placeholder="Enter your full name" />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter password" />
+      </div>
+
+      <button class="login-btn" onclick="login()">Log In</button>
+
+      <button class="register-btn" onclick="alert('Navigating to registration page'); window.location.href='register.html'">Register as CEO</button>
+
+      <p class="note">Registration is allowed only for CEOs</p>
+
+      <p id="error" class="error"></p>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

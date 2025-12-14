@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PayrollWise - Employee Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="navbar-content">
+        <div class="logo">
+          <span style="color: white; font-size: 24px; font-weight: bold;">💼 PayrollWise</span>
+        </div>
+        <div class="user-menu">
+          <span id="companyName" style="color: rgba(255,255,255,0.8); margin-right: 20px;">Company Name</span>
+          <div class="user-dropdown">
+            <span id="userName" style="color: white; cursor: pointer;">Employee</span>
+            <div class="dropdown-menu">
+              <a href="#" onclick="logout()">Logout</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav class="nav-menu">
+        <li><a class="nav-link active" onclick="showSection('dashboard')">📊 Dashboard</a></li>
+        <li><a class="nav-link" onclick="showSection('payroll')">💰 My Payroll</a></li>
+        <li><a class="nav-link" onclick="showSection('attendance')">📋 Attendance</a></li>
+        <li><a class="nav-link" onclick="showSection('leave')">📅 Leave Requests</a></li>
+        <li><a class="nav-link" onclick="showSection('documents')">📄 Documents</a></li>
+        <li><a class="nav-link" onclick="showSection('profile')">👤 Profile</a></li>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="section-header">
+        <h2 id="sectionTitle">Dashboard</h2>
+      </div>
+
+      <!-- Dashboard Section -->
+      <section id="dashboard" class="section active">
+        <div class="dashboard-grid">
+          <div class="metric-card">
+            <h3>My Base Salary</h3>
+            <p class="metric-value" id="baseSalary">$3,000</p>
+            <small>Monthly salary</small>
+          </div>
+          <div class="metric-card">
+            <h3>This Month Earnings</h3>
+            <p class="metric-value" id="monthEarnings">$3,700</p>
+            <small>Base + Allowances + Bonus</small>
+          </div>
+          <div class="metric-card">
+            <h3>Attendance</h3>
+            <p class="metric-value" id="attendanceRate">94%</p>
+            <small>Present days this month</small>
+          </div>
+          <div class="metric-card">
+            <h3>Pending Leaves</h3>
+            <p class="metric-value" id="pendingLeaves">2</p>
+            <small>Awaiting approval</small>
+          </div>
+        </div>
+
+        <div class="recent-activity">
+          <h3>Recent Updates</h3>
+          <div id="recentActivity">
+            <p><strong>Dec 14</strong> - Attendance marked for today</p>
+            <p><strong>Dec 13</strong> - Leave request submitted</p>
+            <p><strong>Dec 10</strong> - Monthly payslip available</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- My Payroll Section -->
+      <section id="payroll" class="section">
+        <div class="section-controls">
+          <button class="btn btn-primary" onclick="downloadPayslip()">📥 Download Payslip</button>
+          <button class="btn btn-secondary" onclick="viewPayrollHistory()">View History</button>
+        </div>
+        
+        <div class="payroll-details">
+          <h3>Current Month Salary Details</h3>
+          <div class="payroll-summary">
+            <div class="payroll-item">
+              <span>Base Salary:</span>
+              <span>$3,000</span>
+            </div>
+            <div class="payroll-item">
+              <span>Allowances:</span>
+              <span>$500</span>
+            </div>
+            <div class="payroll-item">
+              <span>Bonus:</span>
+              <span>$200</span>
+            </div>
+            <div class="payroll-item">
+              <span>Deductions:</span>
+              <span>-$300</span>
+            </div>
+            <div class="payroll-item" style="border-top: 2px solid #3498db;">
+              <span>Gross Salary:</span>
+              <span>$3,400</span>
+            </div>
+            <div class="payroll-item">
+              <span>Taxes (12%):</span>
+              <span>-$408</span>
+            </div>
+            <div class="payroll-item payroll-total">
+              <span>Net Salary:</span>
+              <span>$2,992</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 30px;">Salary History</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Gross Salary</th>
+              <th>Taxes</th>
+              <th>Net Salary</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="payrollHistoryBody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Attendance Section -->
+      <section id="attendance" class="section">
+        <div class="section-controls">
+          <button class="btn btn-primary" onclick="markMyAttendance()">✓ Mark Attendance</button>
+        </div>
+        <h3>Monthly Attendance</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Check-in</th>
+              <th>Check-out</th>
+            </tr>
+          </thead>
+          <tbody id="attendanceTableBody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Leave Requests Section -->
+      <section id="leave" class="section">
+        <div class="section-controls">
+          <button class="btn btn-primary" onclick="openLeaveRequestModal()">+ Request Leave</button>
+        </div>
+        
+        <h3>My Leave Requests</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Leave Type</th>
+              <th>From Date</th>
+              <th>To Date</th>
+              <th>Days</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="leaveTableBody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Documents Section -->
+      <section id="documents" class="section">
+        <h3>My Documents</h3>
+        <div class="documents-grid">
+          <div class="document-card">
+            <h4>📋 Offer Letter</h4>
+            <button class="btn btn-secondary" onclick="downloadDocument('Offer Letter')">Download</button>
+          </div>
+          <div class="document-card">
+            <h4>📄 Appointment Letter</h4>
+            <button class="btn btn-secondary" onclick="downloadDocument('Appointment Letter')">Download</button>
+          </div>
+          <div class="document-card">
+            <h4>📊 Annual Salary Certificate</h4>
+            <button class="btn btn-secondary" onclick="downloadDocument('Salary Certificate')">Download</button>
+          </div>
+          <div class="document-card">
+            <h4>🎓 Certificates</h4>
+            <button class="btn btn-secondary" onclick="downloadDocument('Certificates')">Download</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Profile Section -->
+      <section id="profile" class="section">
+        <div class="profile-container">
+          <h3>My Profile</h3>
+          <div class="profile-form">
+            <div class="form-group">
+              <label>Employee ID:</label>
+              <input type="text" value="EMP-001" disabled>
+            </div>
+            <div class="form-group">
+              <label>Full Name:</label>
+              <input type="text" id="fullName" value="John Williams" disabled>
+            </div>
+            <div class="form-group">
+              <label>Email:</label>
+              <input type="email" id="email" value="john.williams@company.com" disabled>
+            </div>
+            <div class="form-group">
+              <label>Phone:</label>
+              <input type="tel" id="phone" value="+1-555-0100" disabled>
+            </div>
+            <div class="form-group">
+              <label>Department:</label>
+              <input type="text" value="Sales" disabled>
+            </div>
+            <div class="form-group">
+              <label>Designation:</label>
+              <input type="text" value="Senior Manager" disabled>
+            </div>
+            <div class="form-group">
+              <label>Date of Joining:</label>
+              <input type="text" value="Jan 15, 2023" disabled>
+            </div>
+            <div class="form-group">
+              <label>Reporting Manager:</label>
+              <input type="text" value="David Brown" disabled>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Leave Request Modal -->
+  <div id="leaveRequestModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Request Leave</h2>
+        <span class="close" onclick="closeLeaveRequestModal()">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="submitLeaveRequest(event)">
+          <div class="form-group">
+            <label for="leaveType">Leave Type:</label>
+            <select id="leaveType" required>
+              <option value="">Select Leave Type</option>
+              <option value="Casual Leave">Casual Leave</option>
+              <option value="Sick Leave">Sick Leave</option>
+              <option value="Earned Leave">Earned Leave</option>
+              <option value="Maternity Leave">Maternity Leave</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="leaveFromDate">From Date:</label>
+            <input type="date" id="leaveFromDate" required>
+          </div>
+          <div class="form-group">
+            <label for="leaveToDate">To Date:</label>
+            <input type="date" id="leaveToDate" required>
+          </div>
+          <div class="form-group">
+            <label for="leaveReason">Reason:</label>
+            <textarea id="leaveReason" rows="3" placeholder="Enter reason for leave" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Request</button>
+          <button type="button" class="btn btn-secondary" onclick="closeLeaveRequestModal()">Cancel</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
