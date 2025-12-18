@@ -33,35 +33,50 @@ connection.connect((err) => {
         }
         console.log("Using database:", process.env.DB_NAME);
 
-        // Drop existing table to recreate
-        connection.query("DROP TABLE IF EXISTS users", (err) => {
+        // Drop existing tables in correct order (child tables first)
+        connection.query("DROP TABLE IF EXISTS leave_requests", (err) => {
           if (err) {
-            console.error("Error dropping table:", err);
+            console.error("Error dropping leave_requests table:", err);
             process.exit(1);
           }
-
-          // Create users table fresh
-          const createUsersTable = `
-            CREATE TABLE users (
-              id INT AUTO_INCREMENT PRIMARY KEY,
-              name VARCHAR(255) NOT NULL,
-              email VARCHAR(255) UNIQUE,
-              phone VARCHAR(20),
-              role VARCHAR(50) NOT NULL,
-              department VARCHAR(100),
-              password VARCHAR(255) NOT NULL,
-              temp_password VARCHAR(255),
-              status VARCHAR(50) DEFAULT 'Active',
-              created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-            )
-          `;
-
-          connection.query(createUsersTable, (err) => {
+          connection.query("DROP TABLE IF EXISTS payroll", (err) => {
             if (err) {
-              console.error("Error creating users table:", err);
+              console.error("Error dropping payroll table:", err);
               process.exit(1);
             }
-            console.log("Users table created");
+            connection.query("DROP TABLE IF EXISTS attendance", (err) => {
+              if (err) {
+                console.error("Error dropping attendance table:", err);
+                process.exit(1);
+              }
+              connection.query("DROP TABLE IF EXISTS users", (err) => {
+                if (err) {
+                  console.error("Error dropping users table:", err);
+                  process.exit(1);
+                }
+
+                // Create users table fresh
+                const createUsersTable = `
+                  CREATE TABLE users (
+                    id INT AUTO_INCREMENT PRIMARY KEY,
+                    name VARCHAR(255) NOT NULL,
+                    email VARCHAR(255) UNIQUE,
+                    phone VARCHAR(20),
+                    role VARCHAR(50) NOT NULL,
+                    department VARCHAR(100),
+                    password VARCHAR(255) NOT NULL,
+                    temp_password VARCHAR(255),
+                    status VARCHAR(50) DEFAULT 'Active',
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                  )
+                `;
+
+                connection.query(createUsersTable, (err) => {
+                  if (err) {
+                    console.error("Error creating users table:", err);
+                    process.exit(1);
+                  }
+                  console.log("Users table created");
 
             // Create bcrypt hash for CEO and HR passwords
             const bcrypt = require("bcrypt");
@@ -183,20 +198,63 @@ connection.connect((err) => {
                           let idx = 0;
                           const next = () => {
                             if (idx >= employees.length) {
-                              connection.end();
-                              console.log('\n========== Database Setup Complete ==========');
-                              console.log('\nLogin Credentials:\n');
-                              console.log('CEO Dashboard:');
-                              console.log('  Role: CEO');
-                              console.log('  Name: Aaryan');
-                              console.log('  Password: password123\n');
-                              console.log('HR Dashboard:');
-                              console.log('  Role: HR');
-                              console.log('  Name: HR Admin');
-                              console.log('  Password: hr@123456\n');
-                              console.log('Employees created: John Williams, Sarah Miller, David Brown, Emily Johnson, Michael Smith');
-                              console.log('========================================\n');
-                              process.exit(0);
+                              // After all employees inserted, insert payroll data
+                              const currentDate = new Date();
+                              const currentMonth = currentDate.getMonth() + 1; // JS months are 0-based
+                              const currentYear = currentDate.getFullYear();
+                              
+                              const insertPayroll = (emp, empId, cb) => {
+                                const baseSalary = 3500; // Default for employees
+                                const allowances = Math.round(baseSalary * 0.15);
+                                const bonus = Math.round(baseSalary * 0.05);
+                                const deductions = Math.round(baseSalary * 0.08);
+                                const gross = baseSalary + allowances + bonus - deductions;
+                                const taxes = Math.round(gross * 0.12);
+                                const net = gross - taxes;
+                                
+                                const payrollSql = `INSERT INTO payroll (user_id, month, year, base_salary, allowances, bonus, deductions, taxes, net_salary) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+                                connection.query(payrollSql, [empId, currentMonth, currentYear, baseSalary, allowances, bonus, deductions, taxes, net], (err) => {
+                                  if (err) {
+                                    console.error('Error inserting payroll for', emp.name, err);
+                                  } else {
+                                    console.log(`✓ Payroll data inserted for ${emp.name}`);
+                                  }
+                                  cb();
+                                });
+                              };
+                              
+                              // Get employee IDs and insert payroll
+                              connection.query("SELECT id, name FROM users WHERE role = 'Employee'", (err, empResults) => {
+                                if (err) {
+                                  console.error('Error fetching employees for payroll:', err);
+                                  connection.end();
+                                  process.exit(1);
+                                }
+                                
+                                let payrollIdx = 0;
+                                const insertNextPayroll = () => {
+                                  if (payrollIdx >= empResults.length) {
+                                    connection.end();
+                                    console.log('\n========== Database Setup Complete ==========');
+                                    console.log('\nLogin Credentials:\n');
+                                    console.log('CEO Dashboard:');
+                                    console.log('  Role: CEO');
+                                    console.log('  Name: Aaryan');
+                                    console.log('  Password: password123\n');
+                                    console.log('HR Dashboard:');
+                                    console.log('  Role: HR');
+                                    console.log('  Name: HR Admin');
+                                    console.log('  Password: hr@123456\n');
+                                    console.log('Employees created: John Williams, Sarah Miller, David Brown, Emily Johnson, Michael Smith');
+                                    console.log('========================================\n');
+                                    process.exit(0);
+                                  }
+                                  
+                                  const emp = empResults[payrollIdx++];
+                                  insertPayroll({name: emp.name}, emp.id, insertNextPayroll);
+                                };
+                                insertNextPayroll();
+                              });
                             }
                             insertEmployee(employees[idx++], next);
                           };

@@ -21,7 +21,7 @@ app.post('/login', (req, res) => {
 
   // Query database for user
   db.query(
-    "SELECT id, name, email, password, role FROM users WHERE name=? AND role=?",
+    "SELECT id, name, email, password, role FROM users WHERE name=? AND LOWER(role)=LOWER(?)",
     [ceoName, role],
     async (err, results) => {
       if (err) {

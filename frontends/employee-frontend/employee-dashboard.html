@@ -7,96 +7,317 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="dashboard-container">
-    <nav class="navbar">
-      <div class="navbar-content">
-        <h1 class="navbar-title">PayrollWise Employee Dashboard</h1>
-        <div class="navbar-actions">
-          <div class="user-info-card">
-            <div class="user-avatar">
-              <img src="https://via.placeholder.com/40" alt="User" style="width: 40px; height: 40px; border-radius: 50%;">
-            </div>
-            <div class="user-details">
-              <p class="user-name" id="userName">Employee</p>
-              <p class="user-id" id="userEmail">employee@payrollwise.com</p>
-            </div>
-            <button class="logout-btn" onclick="logout()">Logout</button>
-          </div>
-        </div>
+  <div class="container">
+    <!-- Header/Navbar -->
+    <header class="navbar">
+      <div class="navbar-left">
+        <h1 class="logo">PayrollWise</h1>
       </div>
-    </nav>
+      <div class="navbar-right">
+        <div class="user-profile">
+          <img src="https://via.placeholder.com/40" alt="User" class="user-avatar">
+          <div class="user-info">
+            <p id="userName" class="user-name" style="font-weight: bold; color: #333;">Loading...</p>
+            <p class="user-role" id="userRole" style="color: #666; font-size: 0.9em;">Employee</p>
+          </div>
+        </div>
+        <button class="btn btn-logout" onclick="logout()">Logout</button>
+      </div>
+    </header>
 
-    <div class="sidebar">
-      <ul class="menu">
-        <li><a href="#overview" onclick="showSection('overview')" class="active">Overview</a></li>
-        <li><a href="#attendance" onclick="showSection('attendance')">Attendance</a></li>
-        <li><a href="#leaves" onclick="showSection('leaves')">Apply Leave</a></li>
-        <li><a href="#salary" onclick="showSection('salary')">Salary & Payslip</a></li>
-        <li><a href="#notifications" onclick="showSection('notifications')">Notifications</a></li>
-      </ul>
+    <div class="main-wrapper">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar">
+        <nav class="nav-menu">
+          <ul>
+            <li><a class="nav-link active" href="#" onclick="showSection('dashboard')">📊 Dashboard</a></li>
+            <li><a class="nav-link" href="#" onclick="showSection('attendance')">⏱️ Attendance</a></li>
+            <li><a class="nav-link" href="#" onclick="showSection('leave')">📅 Leave Management</a></li>
+            <li><a class="nav-link" href="#" onclick="showSection('salary')">💰 Salary & Payslip</a></li>
+            <li><a class="nav-link" href="#" onclick="showSection('hr-comm')">💬 HR Communications</a></li>
+            <li><a class="nav-link" href="#" onclick="showSection('settings')">⚙️ Settings</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <div class="section-header">
+          <h2 id="sectionTitle">Dashboard</h2>
+        </div>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+          <h3 class="overview-title">Dashboard Overview</h3>
+          <div class="overview-grid">
+            <!-- Attendance Rate Card -->
+            <div class="overview-card">
+              <p class="overview-label">ATTENDANCE RATE</p>
+              <p class="overview-value" id="attendanceRate">0%</p>
+              <p class="overview-subtext" id="attendanceSummary">Loading...</p>
+            </div>
+
+            <!-- Present Days Card -->
+            <div class="overview-card">
+              <p class="overview-label">PRESENT DAYS</p>
+              <p class="overview-value" id="presentDays">0</p>
+              <p class="overview-subtext">Last 30 days</p>
+            </div>
+
+            <!-- Total Working Days Card -->
+            <div class="overview-card">
+              <p class="overview-label">WORKING DAYS</p>
+              <p class="overview-value" id="totalWorkingDays">0</p>
+              <p class="overview-subtext">Last 30 days</p>
+            </div>
+
+            <!-- Leave Balance Card -->
+            <div class="overview-card">
+              <p class="overview-label">LEAVE BALANCE</p>
+              <p class="overview-value" id="leaveBalance">0</p>
+            </div>
+
+            <!-- Pending Approvals Card -->
+            <div class="overview-card">
+              <p class="overview-label">PENDING APPROVALS</p>
+              <p class="overview-value" id="pendingApprovals">0</p>
+            </div>
+
+            <!-- Monthly Salary Card -->
+            <div class="overview-card">
+              <p class="overview-label">MONTHLY SALARY</p>
+              <p class="overview-value" id="monthlySalary">$0</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Attendance Section -->
+        <section id="attendance" class="section">
+          <div class="section-container">
+            <div class="section-title">
+              <h3>⏱️ Attendance Overview</h3>
+              <p class="section-subtitle">Last 10 Days</p>
+              <button class="btn btn-primary" onclick="markAttendance()">Mark Attendance for Today</button>
+            </div>
+            
+            <div class="attendance-table-container">
+              <table class="data-table attendance-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Day</th>
+                    <th>Status</th>
+                    <th>Check-in</th>
+                    <th>Check-out</th>
+                  </tr>
+                </thead>
+                <tbody id="attendanceTableBody">
+                  <tr>
+                    <td colspan="5" class="no-data">Loading attendance data...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Leave Section -->
+        <section id="leave" class="section">
+          <div class="section-container">
+            <div class="section-title">
+              <h3>📅 Leave Management</h3>
+              <button class="btn btn-primary" onclick="showApplyLeaveModal()">Request Leave</button>
+            </div>
+
+            <div class="leave-stats">
+              <div class="leave-stat-card">
+                <p class="leave-stat-label">Casual Leave</p>
+                <p class="leave-stat-value" id="casualLeaveBalance">0</p>
+                <p class="leave-stat-unit">Days Available</p>
+              </div>
+              <div class="leave-stat-card">
+                <p class="leave-stat-label">Sick Leave</p>
+                <p class="leave-stat-value" id="sickLeaveBalance">0</p>
+                <p class="leave-stat-unit">Days Available</p>
+              </div>
+            </div>
+
+            <div class="leave-table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Type</th>
+                    <th>Duration</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="leaveTableBody">
+                  <tr>
+                    <td colspan="6" class="no-data">Loading leave requests...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Salary & Payslip Section -->
+        <section id="salary" class="section">
+          <div class="section-container">
+            <div class="section-title">
+              <h3>💰 Salary & Payslip</h3>
+              <button class="btn btn-primary" onclick="downloadPayslip()">📥 Download Payslip</button>
+            </div>
+
+            <div class="salary-header-cards">
+              <div class="salary-card">
+                <p class="salary-card-label">This Month's Salary</p>
+                <p class="salary-card-value" id="monthSalary">$0</p>
+              </div>
+              <div class="salary-card">
+                <p class="salary-card-label">YTD Earnings</p>
+                <p class="salary-card-value" id="ytdEarnings">$0</p>
+              </div>
+            </div>
+
+            <div class="salary-section">
+              <h4>Your Salary Breakdown</h4>
+              <div class="breakdown-table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Component</th>
+                      <th>Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="salaryBreakdownBody">
+                    <tr>
+                      <td colspan="2" class="no-data">Loading salary details...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="payslip-section">
+              <h4>Recent Payslips</h4>
+              <div class="payslips-container" id="payslipsContainer">
+                <p class="no-data">Loading payslips...</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- HR Communications Section -->
+        <section id="hr-comm" class="section">
+          <div class="section-container">
+            <div class="section-title">
+              <h3>💬 HR Communications</h3>
+            </div>
+
+            <div class="hr-contacts-grid">
+              <div class="hr-contact-card">
+                <div class="hr-contact-header">
+                  <h4>HR Department</h4>
+                </div>
+                <div class="hr-contact-info">
+                  <p><strong>Name:</strong> Sarah Johnson</p>
+                  <p><strong>Email:</strong> sarah.johnson@payrollwise.com</p>
+                  <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+                </div>
+                <div class="hr-contact-actions">
+                  <button class="btn btn-sm" onclick="sendEmail('sarah.johnson@payrollwise.com')">📧 Email</button>
+                  <button class="btn btn-sm" onclick="makeCall('+1 (555) 123-4567')">📞 Call</button>
+                </div>
+              </div>
+
+              <div class="hr-contact-card">
+                <div class="hr-contact-header">
+                  <h4>Payroll Team</h4>
+                </div>
+                <div class="hr-contact-info">
+                  <p><strong>Name:</strong> Michael Chen</p>
+                  <p><strong>Email:</strong> michael.chen@payrollwise.com</p>
+                  <p><strong>Phone:</strong> +1 (555) 234-5678</p>
+                </div>
+                <div class="hr-contact-actions">
+                  <button class="btn btn-sm" onclick="sendEmail('michael.chen@payrollwise.com')">📧 Email</button>
+                  <button class="btn btn-sm" onclick="makeCall('+1 (555) 234-5678')">📞 Call</button>
+                </div>
+              </div>
+
+              <div class="hr-contact-card">
+                <div class="hr-contact-header">
+                  <h4>Employee Relations</h4>
+                </div>
+                <div class="hr-contact-info">
+                  <p><strong>Name:</strong> Emily Davis</p>
+                  <p><strong>Email:</strong> emily.davis@payrollwise.com</p>
+                  <p><strong>Phone:</strong> +1 (555) 345-6789</p>
+                </div>
+                <div class="hr-contact-actions">
+                  <button class="btn btn-sm" onclick="sendEmail('emily.davis@payrollwise.com')">📧 Email</button>
+                  <button class="btn btn-sm" onclick="makeCall('+1 (555) 345-6789')">📞 Call</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings" class="section">
+          <div class="section-container">
+            <div class="section-title">
+              <h3>⚙️ Settings</h3>
+            </div>
+
+            <div class="settings-form">
+              <div class="settings-group">
+                <h4>Account Settings</h4>
+                <div class="form-group">
+                  <label>Email Notifications</label>
+                  <input type="checkbox" checked> <span>Receive salary notifications</span>
+                </div>
+                <div class="form-group">
+                  <label>SMS Notifications</label>
+                  <input type="checkbox" checked> <span>Receive SMS alerts</span>
+                </div>
+                <div class="form-group">
+                  <label>Auto-Download Payslips</label>
+                  <input type="checkbox"> <span>Automatically download payslips</span>
+                </div>
+              </div>
+
+              <div class="settings-group">
+                <h4>Password & Security</h4>
+                <button class="btn btn-secondary" onclick="changePassword()">Change Password</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
+  </div>
 
-    <main class="main-content">
-      <!-- Overview Section -->
-      <section id="overview" class="section active">
-        <h2>Dashboard Overview</h2>
-        <div class="stats-grid">
-          <div class="stat-card">
-            <h3>Attendance Rate</h3>
-            <p id="attendanceRate" class="stat-number">0%</p>
-          </div>
-          <div class="stat-card">
-            <h3>Leave Balance</h3>
-            <p id="leaveBalance" class="stat-number">0</p>
-          </div>
-          <div class="stat-card">
-            <h3>Pending Approvals</h3>
-            <p id="pendingApprovals" class="stat-number">0</p>
-          </div>
-          <div class="stat-card">
-            <h3>Monthly Salary</h3>
-            <p id="monthlySalary" class="stat-number">$0</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Attendance Section -->
-      <section id="attendance" class="section">
-        <h2>Mark Attendance</h2>
-        <div class="attendance-action">
-          <button class="btn btn-primary btn-large" onclick="markAttendance()">Mark Present</button>
-        </div>
-        <div id="attendanceStatus" class="info-box">
-          <p>Click the button above to mark your attendance for today.</p>
-        </div>
-        
-        <h3>Attendance History</h3>
-        <table class="attendance-table">
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Status</th>
-              <th>Time</th>
-            </tr>
-          </thead>
-          <tbody id="attendanceHistory">
-            <tr><td colspan="3" class="text-center">Loading attendance history...</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <!-- Leave Section -->
-      <section id="leaves" class="section">
-        <h2>Apply for Leave</h2>
-        <form class="form-container" onsubmit="applyLeave(event)">
+  <!-- Leave Request Modal -->
+  <div id="leaveModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Request Leave</h2>
+        <span class="close" onclick="closeLeaveModal()">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form id="leaveForm" onsubmit="submitLeaveRequest(event)">
           <div class="form-group">
             <label for="leaveType">Leave Type:</label>
             <select id="leaveType" required>
               <option value="">Select Leave Type</option>
               <option value="Casual">Casual Leave</option>
               <option value="Sick">Sick Leave</option>
-              <option value="Earned">Earned Leave</option>
-              <option value="Unpaid">Unpaid Leave</option>
+              <option value="Personal">Personal Leave</option>
             </select>
           </div>
           <div class="form-group">
@@ -109,97 +330,14 @@
           </div>
           <div class="form-group">
             <label for="reason">Reason:</label>
-            <textarea id="reason" placeholder="Enter reason for leave" required></textarea>
+            <textarea id="reason" rows="4" placeholder="Enter reason for leave" required></textarea>
           </div>
-          <button type="submit" class="btn btn-success">Submit Leave Request</button>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeLeaveModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Submit Request</button>
+          </div>
         </form>
-
-        <h3>Your Leave Requests</h3>
-        <table class="leaves-table">
-          <thead>
-            <tr>
-              <th>Leave Type</th>
-              <th>From Date</th>
-              <th>To Date</th>
-              <th>Days</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="leaveRequests">
-            <tr><td colspan="5" class="text-center">Loading leave requests...</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <!-- Salary Section -->
-      <section id="salary" class="section">
-        <h2>Salary & Payslip</h2>
-        <div class="salary-summary">
-          <div class="salary-box">
-            <h3>Current Month Salary</h3>
-            <p id="currentSalary" class="amount">$0</p>
-          </div>
-          <button class="btn btn-primary" onclick="downloadPayslip()">Download Payslip</button>
-        </div>
-
-        <h3>Salary Breakdown</h3>
-        <table class="salary-table">
-          <thead>
-            <tr>
-              <th>Component</th>
-              <th>Amount</th>
-            </tr>
-          </thead>
-          <tbody id="salaryBreakdown">
-            <tr><td colspan="2" class="text-center">Loading salary details...</td></tr>
-          </tbody>
-        </table>
-
-        <h3>Recent Payslips</h3>
-        <ul id="payslipList" class="payslip-list">
-          <li class="text-center">Loading payslips...</li>
-        </ul>
-      </section>
-
-      <!-- Notifications Section -->
-      <section id="notifications" class="section">
-        <h2>Notifications</h2>
-        <div id="notificationsList" class="notifications-list">
-          <div class="notification">
-            <p>No new notifications</p>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- Attendance Success Modal -->
-  <div id="attendanceModal" class="modal">
-    <div class="modal-content">
-      <div class="modal-success-icon">✓</div>
-      <h2>Attendance Marked Successfully!</h2>
-      <div class="modal-details">
-        <p><strong>Date:</strong> <span id="modalDate">-</span></p>
-        <p><strong>Time:</strong> <span id="modalTime">-</span></p>
-        <p><strong>Status:</strong> <span id="modalStatus">Present</span></p>
       </div>
-      <p class="modal-message">Your attendance has been recorded. Have a productive day!</p>
-      <button class="btn btn-primary" onclick="closeAttendanceModal()">OK</button>
-    </div>
-  </div>
-
-  <!-- Leave Success Modal -->
-  <div id="leaveModal" class="modal">
-    <div class="modal-content">
-      <div class="modal-success-icon">✓</div>
-      <h2>Leave Request Submitted!</h2>
-      <div class="modal-details">
-        <p><strong>Leave Type:</strong> <span id="modalLeaveType">-</span></p>
-        <p><strong>Duration:</strong> <span id="modalLeaveDays">-</span></p>
-        <p><strong>Status:</strong> <span class="status-pending">Pending Approval</span></p>
-      </div>
-      <p class="modal-message">Your request will be reviewed by HR shortly.</p>
-      <button class="btn btn-primary" onclick="closeLeaveModal()">OK</button>
     </div>
   </div>
 

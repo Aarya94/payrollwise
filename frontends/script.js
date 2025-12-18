@@ -20,9 +20,16 @@ function login() {
   .then(data => {
     if (data.success) {
       // Store user info
+      console.log('Login successful, storing user info...');
+      console.log('ceoName:', ceoName);
+      console.log('role:', role);
+      console.log('token:', data.token);
+
       localStorage.setItem('userName', ceoName);
       localStorage.setItem('userRole', role);
       localStorage.setItem('token', data.token || 'dummy-token');
+
+      console.log('localStorage set. Redirecting to dashboard...');
       
       // Redirect to dashboard based on role
       let dashboardUrl = '';
